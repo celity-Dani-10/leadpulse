@@ -127,11 +127,4 @@ python manage.py test
 
 ## Where AI was used
 
-*(Fill this in honestly before submitting — see the paragraph template below.)*
-
-> I used Claude to scaffold the initial Django/DRF project structure (models,
-> serializers, permission classes) and the matching React pages. I changed
-> [list what you changed — e.g. the exact member/admin permission rules,
-> the pipeline statuses, styling, any bugs you fixed, fields you added/removed]
-> to match my own judgment about how the app should behave, and wrote/adjusted
-> the tests in `core/tests.py` myself to check the rules actually held.
+I used Claude to scaffold the initial Django REST Framework backend (models, serializers, permission classes) and the matching React frontend. After building it locally, I hit three real bugs and fixed each by reading the actual error and tracing it back: (1) Django failed with "Dependency on app with no migrations" because migration files hadn't been generated — fixed by running makemigrations; (2) the lead detail page crashed with "users.map is not a function" because the /api/users/ endpoint returned a paginated object instead of a plain array — fixed by setting pagination_class = None on that view; (3) adding a note failed with a generic "Request failed" error because NoteSerializer required a lead field the frontend never sent — fixed by marking it read_only. I also deployed the backend to PythonAnywhere and the frontend to Vercel myself, wiring up the virtualenv, WSGI config, static files, and CORS settings by hand.
